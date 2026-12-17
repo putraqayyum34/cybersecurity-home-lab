@@ -30,12 +30,22 @@ Build a safe, isolated lab on an 8 GB laptop where an attacker VM can reach a de
 6. Verified interfaces with `ip a` (eth1 received 10.10.20.11 from the lab DHCP server).
 7. Took a **snapshot** of the clean, updated Kali VM.
 
+![DHCP server for lab-targets](screenshots/02-dhcp-server.png)
+
+![Kali network adapters](screenshots/03-kali-adapters.png)
+
+![Kali ip a output](screenshots/05-kali-ip.png)
+
 ### Day 2: Target VM and isolation test
 
 8. Created a new VM for Metasploitable 2 (Other Linux 32-bit, 512 MB RAM) and attached the existing `Metasploitable.vmdk` disk.
 9. Changed its network from the VirtualBox default (NAT) to **internal network `lab-targets` only**, with adapters 2 to 4 disabled.
 10. Confirmed it received **10.10.20.12** via DHCP.
 11. **Isolation test:** from Metasploitable, `ping -c 3 8.8.8.8` returned `connect: Network is unreachable`. The vulnerable host has no route to the internet.
+
+![Metasploitable on lab-targets only](screenshots/07-ms2-network.png)
+
+![Isolation test](screenshots/08-isolation-test.png)
 
 ### Day 2: First tests from Kali
 
@@ -45,6 +55,12 @@ Build a safe, isolated lab on an 8 GB laptop where an attacker VM can reach a de
 | Host discovery | `nmap -sn 10.10.20.0/24` | 3 live hosts (.2 DHCP, .11 Kali, .12 Metasploitable) in 2.89 s |
 | Service scan | `nmap -sV 10.10.20.12 -oN ~/scan-metasploitable.txt` | **23 open TCP ports** out of the top 1,000 |
 | Web app | Browsed to `http://10.10.20.12` and logged in to DVWA | DVWA reachable; security level set to **low** for learning |
+
+![Ping and host discovery](screenshots/09-ping-and-discovery.png)
+
+![nmap -sV results](screenshots/10-nmap-sv.png)
+
+![DVWA security level low](screenshots/11-dvwa-security-low.png)
 
 Notable services found by `nmap -sV` (summary in [nmap-findings.md](nmap-findings.md)):
 
@@ -76,6 +92,10 @@ Notable services found by `nmap -sV` (summary in [nmap-findings.md](nmap-finding
 | Identified Telnet and FTP as unencrypted | Insecure vs. secure protocols | 4.5 |
 | Found 2008-era software with known backdoors | Software vulnerabilities, supply chain risk | 2.3 |
 
+## Screenshots
+
+All screenshots, with descriptions, are in [`screenshots/`](screenshots/).
+
 ## Troubleshooting log
 
 See [troubleshooting.md](troubleshooting.md) for the problems I hit and how I fixed them.
@@ -86,4 +106,3 @@ See [troubleshooting.md](troubleshooting.md) for the problems I hit and how I fi
 - [ ] Exercise 1: turn the Nmap results into a risk table (port, service, risk, remediation)
 - [ ] Exercise 2: capture a Telnet login with Wireshark and show the plaintext credentials
 - [ ] Exercise 3: exploit vsftpd 2.3.4 with Metasploit, then document the fix
-- [ ] Add screenshots to [`screenshots/`](screenshots/)
