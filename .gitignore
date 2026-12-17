@@ -1,0 +1,20 @@
+# Never commit VM images or large binaries
+*.ova
+*.ovf
+*.vmdk
+*.vdi
+*.vbox
+*.vbox-prev
+*.7z
+*.zip
+*.iso
+*.sav
+
+# Raw captures may contain credentials; publish sanitized excerpts only
+*.pcap
+*.pcapng
+
+# Local notes and secrets
+.env
+secrets*
+*.kdbx
